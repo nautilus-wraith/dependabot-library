@@ -1,0 +1,31 @@
+# Exclude paths from Dependabot scans using glob patterns.
+
+# `exclude-paths` lists globs relative to that entry’s `directory` / `directories`. Matching
+# files and directories are skipped when looking for manifests. Repeat the option on each
+# `package-ecosystem` block that should apply the same exclusions; there is no global key.
+
+# Documentation:
+# - `exclude-paths`: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file#exclude-paths
+
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    exclude-paths:
+      - "**/examples/**"
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    exclude-paths:
+      - "**/examples/**"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    exclude-paths:
+      - "**/examples/**"

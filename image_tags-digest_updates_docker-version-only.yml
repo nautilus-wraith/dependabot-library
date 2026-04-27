@@ -1,0 +1,41 @@
+# Dependabot version updates for Docker only (image tag and digest behavior).
+
+# A separate `updates` item is required for each package manager you want maintained. This file
+# shows a single `docker` entry with the minimum required keys: `directory` and `schedule`.
+
+# **Scenarios for `FROM` image updates (typical current behavior)**
+#
+# 1) **Tag only, no digest** (for example `FROM image:1.1.1`)
+#    Dependabot updates the tag to a newer version (for example `1.1.1` -> `1.1.2`). It does
+#    **not** append a digest; the reference stays tag-only and mutable.
+#
+# 2) **Specific tag and digest** (for example `FROM image:1.24.0@sha256:xxxold...`)
+#    When both the tag and digest are present, Dependabot updates the tag **and** refreshes
+#    the digest to match the new image (for example `1.24.0@sha256:xxxold` ->
+#    `1.29.8@sha256:xxxnew`).
+#
+# 3) **`:latest` (or other tag) with a stale digest** (for example `FROM image:latest@sha256:xxxold...`
+#    where the digest is older than what the tag currently points to)
+#    Dependabot typically updates the **digest** to match the resolved image for that tag
+#    (for example `latest@sha256:xxxold` -> `latest@sha256:xxxnew`).
+
+# **Tag-only `FROM` lines: optional digest “pinning” on upgrade**
+# There is generally **no** `dependabot.yml` option that tells Dependabot to *introduce* a
+# digest when the Dockerfile had **only a tag** (it will not, by default, rewrite
+# `image:1.1.1` into `image:1.1.2@sha256:...` unless behavior changes upstream). A feature
+# for digest pinning on tag-only images was raised and tracked in `dependabot-core`; see
+# "Add digest pinning when updating Docker image tags":
+# https://github.com/dependabot/dependabot-core/issues/14065
+# (and any linked follow-ups / releases for when that lands in the version GitHub runs).
+
+# Documentation:
+# - Configuring Dependabot version updates: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuring-dependabot-version-updates
+# - `package-ecosystem` / `directory` / `schedule`: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+# - Docker + digest behavior discussion (digest pinning for tag-only images): https://github.com/dependabot/dependabot-core/issues/14065
+
+version: 2
+updates:
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"

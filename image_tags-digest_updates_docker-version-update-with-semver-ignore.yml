@@ -1,0 +1,23 @@
+# Docker version updates with semver levels filtered by `ignore` / `update-types`.
+# For simple version of docker versions update, see example and comments in the docker-version-update.yml file.
+
+# Limits which semver bumps Dependabot proposes for Docker images by ignoring selected
+# `update-types` (for example all `version-update:semver-major`). Combine with how you pin tags
+# and digests in the Dockerfile; image tag behaviour is described under Docker in supported ecosystems.
+
+# Documentation:
+# - `ignore` / `update-types`: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file#update-types-ignore
+# - Supported ecosystems (Docker): https://docs.github.com/en/code-security/dependabot/ecosystems-supported-by-dependabot/supported-ecosystems-and-repositories#docker
+
+version: 2
+updates:
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+          # - "version-update:semver-minor"
+          # - "version-update:semver-patch"
