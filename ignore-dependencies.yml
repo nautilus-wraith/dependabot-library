@@ -1,0 +1,18 @@
+# Skip version updates for named dependencies using `ignore`.
+
+# After `allow` rules are applied, `ignore` drops matching dependencies. Supports
+# `dependency-name` (with `*`), optional `versions`, and `update-types`. Dependency name shape
+# depends on the ecosystem (for example Maven `groupId:artifactId`, Docker repository name).
+
+# Documentation:
+# - `ignore`: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file#ignore--
+# - Controlling which dependencies are updated: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/controlling-dependencies-updated
+
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    ignore:
+      - dependency-name: "lodash"

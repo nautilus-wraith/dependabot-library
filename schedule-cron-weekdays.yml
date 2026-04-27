@@ -1,0 +1,16 @@
+# Cron-based `schedule` for when Dependabot checks for updates.
+
+# Each `updates` entry has one `schedule`. Set `interval: "cron"` and a `cronjob` expression;
+# optional `timezone` uses IANA zone names (not embedded in the cron string).
+
+# Documentation:
+# - `schedule` / `interval` / `cronjob` / `timezone`: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file#schedule-
+
+version: 2
+updates:
+  - package-ecosystem: "cargo"
+    directory: "/"
+    schedule:
+      interval: "cron" # also: daily, weekly, monthly, quarterly, semiannually, yearly (see docs)
+      cronjob: "0 5 * * 1"
+      timezone: "UTC"

@@ -1,0 +1,21 @@
+# Cooldown period before adopting new dependency versions (version updates only).
+
+# `cooldown` skips updates while a release is newer than the configured age. It applies to
+# version updates, not security updates. Use `default-days` and optional `semver-*-days` /
+# `include` / `exclude` per the reference.
+
+# Documentation:
+# - `cooldown`: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file#cooldown
+# - Cooldown examples (PR optimization): https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/optimizing-pr-creation-version-updates#setting-up-a-cooldown-period-for-dependency-updates
+
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    cooldown:
+      default-days: 3
+      # semver-major-days: 7
+      # semver-minor-days: 7
+      # semver-patch-days: 7

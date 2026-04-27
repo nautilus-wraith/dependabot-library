@@ -1,0 +1,27 @@
+# Dependabot: Helm v3 (Chart.yaml / Chart.lock) and Docker on values in the same chart tree.
+#
+# Typical outcomes (verify in job logs; behavior can vary by release so testing is recommended):
+# - `helm`: subchart / dependency lines in Chart.yaml and Chart.lock (e.g. 1.0.0 -> 1.2.0).
+# - `docker` with the same `directory` as `helm`: image `repository` + `tag` in values*.yml / *.yaml when matched.
+# - `helm` + `docker` on the same directory path: the same image key in values can get 2 PRs (label differs).
+#   Trimming: add `ignore` to one `updates` item, or drop `docker` here and rely on `helm` (or the reverse) for those keys.
+# - Please note: a single string like `image: "repo:tag"` is often not updated by Dependabot. As per best practice, prefer a
+#   split form under `image` (e.g. `image.repository` and `image.tag`, plus `image.registry` when you need it) so version bumps are more likely to be applied.
+#
+# Documentation:
+# - Helm: https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories#helm-charts
+# - Docker (K8s/Helm YAML in `directory`): https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories#docker
+# - package-ecosystem: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot-yml-file#package-ecosystem-
+
+version: 2
+updates:
+  - package-ecosystem: "helm"
+    directory: "/charts/my-app" # directory that contains Chart.yaml (and usually Chart.lock)
+    schedule:
+      interval: "weekly"
+
+  # Same `directory` as `helm` (see header: possible duplicate PRs on the same image key).
+  - package-ecosystem: "docker"
+    directory: "/charts/my-app"
+    schedule:
+      interval: "weekly"

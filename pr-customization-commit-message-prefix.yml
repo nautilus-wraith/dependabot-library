@@ -1,0 +1,17 @@
+# Custom prefix for Dependabot commit messages and pull request titles.
+
+# `commit-message.prefix` applies to all commits and PR titles for that `updates` entry.
+# There are multiple other options to customise the PRs, see the documentation.
+
+# Documentation:
+# - `commit-message`: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file#commit-message
+# - customise PR : https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/customizing-dependabot-prs
+
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore"

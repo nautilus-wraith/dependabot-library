@@ -1,0 +1,26 @@
+# Group minor and patch npm crate updates into a single pull request.
+
+# `groups` merges updates that match `patterns` and `update-types` into one PR; dependencies
+# outside any group still get individual PRs. The group identifier appears in branch names and
+# grouped PR titles.
+
+# Documentation:
+# - `groups`: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file#groups
+# - Optimizing PR creation (grouping): https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/optimizing-pr-creation-version-updates
+
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      # Specify a name for the group, which will be used in pull request titles
+      # and branch names
+      angular:
+        applies-to: version-updates #alternative: security-updates
+        patterns:
+          - "@angular*"
+        update-types:
+          - "minor"
+          - "patch"

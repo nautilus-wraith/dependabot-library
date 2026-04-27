@@ -1,0 +1,25 @@
+# Private registry authentication for Docker version updates (GHCR example).
+# For simple version of docker versions update, see example and comments in the docker-version-update.yml file.
+
+# Declares a top-level `registries` entry (`type: docker-registry`) so Dependabot can reach
+# images that need credentials, and attaches it to the `docker` `updates` entry with `registries`.
+# Use Dependabot secrets for `username` / `password` values (not GitHub Actions secrets).
+
+# Documentation:
+# - Configuring access to private registries for Dependabot: https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configuring-access-to-private-registries-for-dependabot
+# - `registries` (updates block and top-level): https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file#registries
+
+version: 2
+registries:
+  ghcr:
+    type: docker-registry
+    url: https://ghcr.io
+    username: ${{secrets.DEPENDABOT_GHCR_USERNAME}}
+    password: ${{secrets.DEPENDABOT_GHCR_TOKEN}}
+
+updates:
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    registries: "*" #relevant, goes with the above registries entry
